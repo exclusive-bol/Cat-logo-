@@ -833,15 +833,15 @@
             </div>
             <div id="gender-chips-row" class="flex flex-wrap items-center gap-2">
                     <button type="button" onclick="setGenderFilter('all')" class="px-4 py-2 rounded-2xl text-xs font-extrabold tactile-btn theme-primary-btn">
-                        Todos <span class="opacity-75">(58)</span>
+                        Todos <span class="opacity-75">(56)</span>
                     </button>
                 
                     <button type="button" onclick="setGenderFilter('niño')" class="px-4 py-2 rounded-2xl text-xs font-extrabold tactile-btn bg-stone-100/90 text-stone-700 hover:bg-stone-200/80">
-                        Niño <span class="opacity-75">(25)</span>
+                        Niño <span class="opacity-75">(22)</span>
                     </button>
                 
                     <button type="button" onclick="setGenderFilter('niña')" class="px-4 py-2 rounded-2xl text-xs font-extrabold tactile-btn bg-stone-100/90 text-stone-700 hover:bg-stone-200/80">
-                        Niña <span class="opacity-75">(33)</span>
+                        Niña <span class="opacity-75">(34)</span>
                     </button>
                 </div>
             <div id="size-chips-wrap" class="pt-3 border-t border-stone-200/80 space-y-2 hidden">
@@ -865,7 +865,9 @@
                 <p class="text-xs text-stone-500 leading-relaxed">Pega tu token de GitHub (el mismo con el que publicas el catálogo). Se comprueba con GitHub que tenga permiso de escritura en este repositorio.</p>
                 <input id="admin-login-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Token de GitHub" class="w-full px-3.5 py-3 rounded-2xl border border-stone-300 bg-stone-50 text-sm outline-none focus:border-stone-900" value="">
                 <p id="admin-login-error" class="hidden text-xs text-rose-600 font-semibold">Token no válido.</p>
-                <button id="admin-login-submit" type="submit" class="w-full py-3 rounded-2xl bg-stone-900 text-white text-sm font-bold hover:bg-stone-800 tactile-btn disabled:opacity-60">Entrar</button>
+                <button id="admin-login-submit" type="submit" class="w-full py-3 rounded-2xl bg-stone-900 text-white text-sm font-bold hover:bg-stone-800 tactile-btn disabled:opacity-60">
+                    Entrar
+                </button>
             </form>
         </div>
     </div>
@@ -956,8 +958,8 @@
             </form>
             <div id="sections-list" class="space-y-2 max-h-64 overflow-y-auto">
                 <div class="flex items-center justify-between p-2.5 rounded-xl bg-stone-50 border border-stone-200">
-                    <span class="font-bold text-sm text-stone-800">Infantil</span>
-                    <button type="button" data-del-sec="infantil" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold hover:bg-rose-200 tactile-btn">
+                    <span class="font-bold text-sm text-stone-800">Catálogo Infantil</span>
+                    <button type="button" data-del-sec="infantiles" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold hover:bg-rose-200 tactile-btn">
                         Borrar
                     </button>
                 </div>
@@ -988,7 +990,7 @@
     </div>
 
     <!-- Modal Sincronización Automática con GitHub -->
-    <div id="modal-github-sync" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto hidden">
+    <div id="modal-github-sync" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="boutique-modal rounded-3xl max-w-md w-full p-6 space-y-4 my-auto">
             <div class="flex items-center justify-between">
                 <div>
@@ -1003,13 +1005,15 @@
                     <div class="flex items-center justify-between mb-1">
                         <label class="block text-[11px] font-bold uppercase text-stone-600">Token Personal de GitHub (PAT) *</label>
                         <div class="flex items-center gap-2">
-                            <button type="button" id="btn-toggle-gh-token" onclick="toggleGithubTokenVisibility()" class="text-[11px] font-bold text-stone-600 hover:text-stone-900">Mostrar</button>
+                            <button type="button" id="btn-toggle-gh-token" onclick="toggleGithubTokenVisibility()" class="text-[11px] font-bold text-stone-600 hover:text-stone-900">
+                                Mostrar
+                            </button>
                             <button type="button" onclick="clearGithubTokenField()" class="text-[11px] font-bold text-rose-600 hover:text-rose-800">
                                 Borrar
                             </button>
                         </div>
                     </div>
-                    <input id="gh-token" type="password" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Pega aquí ghp_... o github_pat_..." class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-white text-xs font-mono" value="" aria-autocomplete="list">
+                    <input id="gh-token" type="password" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Pega aquí ghp_... o github_pat_..." class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-white text-xs font-mono" value="">
                 </div>
 
                 <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-stone-50 border border-stone-200 cursor-pointer">
@@ -1017,7 +1021,7 @@
                     <span class="text-xs font-semibold text-stone-800">Sincronizar automáticamente al guardar, editar o borrar</span>
                 </label>
 
-                <div id="gh-sync-status-box" class="text-[11px] text-stone-600 bg-stone-50 border border-stone-200 rounded-xl p-2.5">Conectado a exclusive-bol/Cat-logo- (main/index.html) · Última: 08:30 a. m.</div>
+                <div id="gh-sync-status-box" class="text-[11px] text-stone-600 bg-stone-50 border border-stone-200 rounded-xl p-2.5">Conectado a exclusive-bol/Cat-logo- (main/index.html) · Última: 07:37 a. m.</div>
 
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <button type="button" onclick="syncCatalogToGithub(true)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 tactile-btn">
